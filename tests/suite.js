@@ -6,10 +6,17 @@ function assert(ok, message) {
   if (!ok) throw new Error(message)
 }
 
-async function run() {
+async function loadFrame(source) {
   const loaded = new Promise(resolve => { frame.onload = resolve })
-  frame.srcdoc = html
+  frame.srcdoc = source
   await loaded
+}
+
+async function run() {
+  const mismatch = html.replace(/(<script [^>]*integrity="sha256-)[^"]+/, '$1' + 'A'.repeat(43) + '=')
+  await loadFrame(mismatch)
+  assert(!frame.contentDocument.querySelector('#preview path').hasAttribute('d'), 'Incorrect script hash accepted')
+  await loadFrame(html)
   const win = frame.contentWindow
   const doc = win.document
   const el = id => doc.getElementById(id)
@@ -20,6 +27,8 @@ async function run() {
   }
   await doc.fonts.ready
   assert(el('preview').querySelector('path').getAttribute('d'), 'Initial preview did not render')
+  assert(win.getComputedStyle(el('generator')).display === 'grid', 'Production stylesheet did not load')
+  log('PASS  wrong script hash blocked, production script and stylesheet accepted')
   const requests = []
   function network() { requests.push('request'); throw new Error('Unexpected network access') }
   win.fetch = win.XMLHttpRequest.prototype.open = win.navigator.sendBeacon = network

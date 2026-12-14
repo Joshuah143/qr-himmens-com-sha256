@@ -5,7 +5,21 @@ import { pathToFileURL } from 'node:url'
 
 // Run directly from disk without a server, network access, or the system clipboard.
 const read = path => readFile(path, 'utf8')
-const app = await read('dist/index.html')
+let app = await read('dist/index.html')
+// Local file URLs can be opaque origins. Keep SRI enabled and give the browser
+// the original script and stylesheet bytes as data URLs in the test frame.
+for (const [url, file, ext] of app.matchAll(/\.\/(assets\/[^"]+\.(js|css))"/g)) {
+  const bytes = await readFile('dist/' + file)
+  const type = ext === 'js' ? 'text/javascript' : 'text/css'
+  app = app.replace(url, 'data:' + type + ';base64,' + bytes.toString('base64') + '"')
+  if (ext === 'css') {
+    // A data URL has no base directory for the stylesheet's relative font URL.
+    const font = app.match(/as="font" href="\.\/([^"]+)"/)[1]
+    const woff = (await readFile('dist/' + font)).toString('base64')
+    const rule = bytes.toString().match(/@font-face\s*{[^}]*}/)[0]
+    app = app.replace('</head>', '<style>' + rule.replace(/url\([^)]+\)/, 'url(data:font/woff2;base64,' + woff + ')') + '</style></head>')
+  }
+}
 const decoder = await read('tests/vendor/jsQR.mjs')
 const suite = await read('tests/suite.js')
 const dir = 'test-results/browser'

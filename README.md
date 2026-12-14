@@ -24,6 +24,8 @@ Edit [why-i-made-this.txt](why-i-made-this.txt) to change the personal note. Lea
 - `npm run test:browser` runs the production assets in headless Chrome. Set `CHROME_BIN` to an alternative Chromium executable if needed.
 - `npm run test:browser -- --prepare` prepares the same browser suite for interactive use. Open the printed local URL and look for “All checks passed”.
 
+Use `npm run preview` to view the production build over HTTP. Opening `dist/index.html` directly from disk can prevent the browser from checking asset integrity. The disk-based test frame uses data URLs for the same JavaScript and CSS bytes. It first tries a deliberately incorrect script hash, then checks that the correct build runs. The first load should produce an integrity error in the developer console.
+
 The browser tests capture the actual download blobs before they reach the file picker. They rasterize both formats, check black and white pixels and the quiet zone, and independently decode the image with jsQR. They cover Unicode, long URLs, capacity boundaries, escaped fields, keyboard focus, narrow screens and network activity. A test double verifies the image given to the clipboard API without changing the system clipboard. Real clipboard access depends on browser support, permission and a secure context.
 
 ## How it works
