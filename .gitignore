@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+.DS_Store
+*.log
+test-results/

@@ -1,0 +1,26 @@
+{
+  "name": "qr-himmens",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "github:Joshuah143/qr-himmens-com",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "check:cloudflare": "cf deploy --dry-run --provision=false"
+  },
+  "devDependencies": {
+    "@cloudflare/build-output-utils": "0.9.10",
+    "@cloudflare/config": "0.30.2",
+    "typescript": "6.0.3",
+    "vite": "8.2.0"
+  }
+}

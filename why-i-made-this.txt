@@ -1,0 +1,12 @@
+I am incredibly frustrated by the number of websites that
+want you to create an account, start a free trial or purchase
+a subscription to generate a QR code. Even those that allow you to generate them for free will upsell dynamic QR codes and link tracking (spoiler: it's not worth it!).
+
+This project was partially inspired by a tweet I saw
+about a municipal government paying for several different
+QR code generators. I can no longer find the tweet.
+Unfortunately, I can still find the QR code generators.
+
+Generating a QR code is trivial. Don't pay for it unless you want link tracking, or dynamic redirection.
+
+— Joshua Himmens

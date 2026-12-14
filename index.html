@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{canonical}}">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:site_name" content="Himmens">
+    <meta property="og:image" content="https://qr.himmens.com/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QR Codes should be free. A QR code linking directly to qr.himmens.com.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{description}}">
+    <meta name="twitter:image" content="https://qr.himmens.com/preview.png">
+    <meta name="twitter:image:alt" content="QR Codes should be free. A QR code linking directly to qr.himmens.com.">
+    <meta name="theme-color" content="#faf9f6">
+    <meta name="referrer" content="no-referrer">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    <meta http-equiv="x-dns-prefetch-control" content="off">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" as="font" href="/src/vendor/inter-roman-latin.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="{{route}}">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    </svg>
+    <header>
+      <a class="wordmark" href="/">
+        <svg aria-hidden="true" viewBox="0 0 30 30" fill="currentColor" stroke="none">
+          <path fill-rule="evenodd" d="M0 0h13v13H0zM4 4v5h5V4zM17 0h13v13H17zM21 4v5h5V4zM0 17h13v13H0zM4 21v5h5v-5z"/>
+          <path fill="var(--accent)" d="M17 17h13v13H17z"/>
+        </svg>
+        qr.himmens.com
+      </a>
+      <nav aria-label="Resources">
+        <a href="https://www.iso.org/standard/83389.html" target="_blank" rel="noopener noreferrer">ISO standard <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+        <a href="#faq">FAQ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>QR Codes <span class="ending">should be <em>free.</em></span></h1>
+      <p class="promise">Free, no-logs, static QR code generator.</p>
+      <noscript>Please enable JavaScript to generate a QR code in this browser.</noscript>
+
+      <form id="generator" aria-label="Generate a QR code" autocomplete="off" autocapitalize="off" spellcheck="false" novalidate>
+        <section class="editor" aria-label="Content and settings">
+          <div class="tabs" role="tablist" aria-label="Content type">
+            <a href="/" id="url-tab" role="tab" aria-controls="url-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4.25 4.25 0 0 0 6 6l4-4a4.25 4.25 0 0 0 0-6M16 13l3-3a4.25 4.25 0 0 0-6-6L9 8a4.25 4.25 0 0 0 0 6"/></svg>
+              URL
+            </a>
+            <a href="/#plain-text" id="text-tab" role="tab" aria-controls="text-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>
+              Text
+            </a>
+            <a href="/wifi" id="wifi-tab" role="tab" aria-controls="wifi-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8a15.6 15.6 0 0 1 20 0M5 12a10.8 10.8 0 0 1 14 0m-11 4a6.2 6.2 0 0 1 8 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>
+              Wi-Fi
+            </a>
+            <a href="/vcard" id="vcard-tab" role="tab" aria-controls="vcard-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c.9-3.5 6.1-3.5 7 0m2-6h5m-5 4h3"/></svg>
+              vCard
+            </a>
+          </div>
+          <div role="tabpanel" id="url-panel" aria-labelledby="url-tab">
+            <label for="url">Website URL</label>
+            <div class="field">
+              <input id="url" autocomplete="off" inputmode="url" value="https://example.com" placeholder="https://example.com" autocorrect="off" aria-describedby="problem">
+              <button type="button" id="clear" aria-label="Clear URL">
+                <svg aria-hidden="true"><use href="#close-icon"/></svg>
+              </button>
+            </div>
+          </div>
+          <div role="tabpanel" id="text-panel" aria-labelledby="text-tab">
+            <label for="text">Plain text</label>
+            <textarea id="text" rows="4" placeholder="Type or paste text" autocorrect="off" aria-describedby="problem"></textarea>
+          </div>
+          <div role="tabpanel" id="wifi-panel" aria-labelledby="wifi-tab">
+            <div class="pair">
+              <label>Network name (SSID)<input id="ssid" autocorrect="off"></label>
+              <label>Security
+                <select id="security">
+                  <option value="WPA">Most networks (WPA/WPA2)</option>
+                  <option value="WEP">Older networks (WEP)</option>
+                  <option value="nopass">No password (Open)</option>
+                </select>
+              </label>
+            </div>
+            <div id="password-field">
+              <label for="password">Password</label>
+              <div class="field">
+                <input id="password" type="password" autocomplete="off" data-1p-ignore data-lpignore="true" autocorrect="off">
+                <button type="button" id="reveal" aria-controls="password">Show</button>
+              </div>
+            </div>
+            <label class="check"><input id="hidden" type="checkbox"> Hidden network</label>
+            <p class="hint" id="wifi-note">Anyone with this code can read the password.</p>
+          </div>
+          <div role="tabpanel" id="vcard-panel" aria-labelledby="vcard-tab">
+            <div class="pair">
+              <label>First name<input id="first" autocapitalize="words"></label>
+              <label>Last name<input id="last" autocapitalize="words"></label>
+              <label>Phone<input id="phone" type="tel"></label>
+              <label>Email<input id="email" inputmode="email"></label>
+            </div>
+            <label>Organization<input id="org"></label>
+            <label>Website<input id="website" inputmode="url" placeholder="https://"></label>
+            <p class="hint">Enter a first or last name. Other details are optional.</p>
+          </div>
+          <p id="problem" role="status"></p>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+              Advanced settings
+              <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="pair">
+              <label>Error correction
+                <select id="ecc">
+                  <option value="L">Low (L · 7%)</option>
+                  <option value="M" selected>Medium (M · 15%)</option>
+                  <option value="Q">Quartile (Q · 25%)</option>
+                  <option value="H">High (H · 30%)</option>
+                </select>
+              </label>
+              <label>PNG resolution
+                <select id="resolution">
+                  <option value="512">512 × 512 px</option>
+                  <option value="1024" selected>1024 × 1024 px</option>
+                  <option value="2048">2048 × 2048 px</option>
+                  <option value="4096">4096 × 4096 px</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint">Higher correction tolerates more damage but fits less data. Medium works well for most uses.</p>
+          </details>
+        </section>
+
+        <figure aria-label="QR code preview">
+          <div class="paper" id="paper">
+            <svg id="preview" role="img" aria-label="Generated QR code" shape-rendering="crispEdges"><path/></svg>
+            <span id="empty" hidden>Enter your content to preview a code</span>
+          </div>
+          <button type="button" id="expand" aria-haspopup="dialog" aria-label="Enlarge QR code" title="Enlarge QR code">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m0-5 6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m10 1v5h-5m5 0-6-6"/></svg>
+          </button>
+        </figure>
+
+        <section class="export" aria-label="Save QR code">
+          <div class="actions">
+            <button type="button" id="png" class="primary"><svg aria-hidden="true"><use href="#download-icon"/></svg>Download PNG</button>
+            <button type="button" id="svg" aria-label="Download SVG"><svg aria-hidden="true"><use href="#download-icon"/></svg>SVG</button>
+            <button type="button" id="copy" aria-label="Copy image"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy<span class="wide"> image</span></span></button>
+          </div>
+          <p class="privacy">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+            Everything runs locally in your browser.
+          </p>
+        </section>
+      </form>
+      <section id="why" aria-labelledby="why-heading">
+        <h2 id="why-heading">Why I made this</h2>
+        <div>
+          {{story}}
+          <div class="references">
+            <a href="https://www.iso.org/standard/83389.html" target="_blank" rel="noopener noreferrer">QR code standard <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+            <a href="https://www.qrcode.com/en/faq.html" target="_blank" rel="noopener noreferrer">DENSO WAVE’s free usage policy <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+            <a href="https://github.com/Joshuah143/qr-himmens-com" target="_blank" rel="noopener noreferrer">Open source on GitHub <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div>
+          <details>
+            <summary>Do QR codes expire?</summary>
+            <p>No. It’s just a barcode that stores your information.</p>
+          </details>
+          <details>
+            <summary>Why do some QR code generators charge money?</summary>
+            <p>Some people don’t know that you can make QR codes for free. Other people want to make money off of those people.</p>
+          </details>
+          <details>
+            <summary>What is the difference between static and dynamic QR codes?</summary>
+            <p>A static code stores your content directly. A dynamic code usually stores a short link to a service that forwards visitors elsewhere. That service can change the destination or stop forwarding. This generator makes static codes only.</p>
+          </details>
+          <details>
+            <summary>How are QR codes generated?</summary>
+            <p>Following the <a href="https://www.iso.org/standard/83389.html" target="_blank" rel="noopener noreferrer">ISO/IEC 18004 standard</a>, the encoder turns your content into bits, adds error correction and arranges the result in a grid of light and dark squares. A scanner uses the three large corner patterns to find and orient the grid.</p>
+          </details>
+          <details>
+            <summary>Can I generate QR codes offline?</summary>
+            <p>Yes. Just keep this tab open after it loads. For your own scripts, try Project Nayuki’s <a href="https://github.com/nayuki/QR-Code-generator/tree/master/python" target="_blank" rel="noopener noreferrer">Python</a> or <a href="https://github.com/nayuki/QR-Code-generator/releases" target="_blank" rel="noopener noreferrer">JavaScript</a> library.</p>
+            <p>You can also share <a href="https://support.google.com/chrome/answer/10051760?co=GENIE.Platform%3DDesktop&amp;hl=en" target="_blank" rel="noopener noreferrer">a webpage in Chrome</a> or <a href="https://support.apple.com/en-ca/guide/iphone/iph96e6aa9bb/ios" target="_blank" rel="noopener noreferrer">Wi-Fi from an iPhone</a> using a QR code.</p>
+          </details>
+          <details>
+            <summary>Is my information uploaded anywhere?</summary>
+            <p>No. This page runs entirely in your browser. It keeps no logs.</p>
+          </details>
+          <details>
+            <summary>How can I check whether my QR code uses a redirect?</summary>
+            <p>Compare the URL your scanner shows with the one you entered. If you don’t trust the source, assume it redirects. Scanning an unfamiliar QR code is like letting a stranger type a web address into your browser.</p>
+          </details>
+          <details>
+            <summary>Can I use these QR codes commercially?</summary>
+            <p>Yes. DENSO WAVE, the company that developed the QR code, <a href="https://www.qrcode.com/en/faq.html" target="_blank" rel="noopener noreferrer">allows commercial use</a> of standard QR codes without a usage fee.</p>
+          </details>
+          <details>
+            <summary>Can I add a logo or image to the center of a QR code?</summary>
+            <p>Yes. Choose High (H) error correction and add a small logo to the downloaded SVG. Keep the corner and alignment squares clear.</p>
+            <p>The 30% refers to recoverable data. There’s no guaranteed safe area to cover, so test the final print on several phones.</p>
+            <figure class="logo-examples">
+              <svg role="img" aria-label="QR code with a heart in an orange circle" viewBox="0 0 {{exampleSize}} {{exampleSize}}">
+                <rect width="100%" height="100%" fill="white"/>
+                <path fill="black" shape-rendering="crispEdges" d="{{examplePath}}"/>
+                <g transform="translate({{exampleCenter}} {{exampleCenter}})">
+                  <circle r="3.75" fill="white"/>
+                  <circle r="3" fill="#ee431b"/>
+                  <path fill="white" d="M0 1.65C-.3 1.4-1.85.36-1.85-.52A1.03 1.03 0 0 1 0-1.14A1.03 1.03 0 0 1 1.85-.52C1.85.36.3 1.4 0 1.65Z"/>
+                </g>
+              </svg>
+              <svg role="img" aria-label="QR code with a mountain and sun in a black square" viewBox="0 0 {{exampleSize}} {{exampleSize}}">
+                <rect width="100%" height="100%" fill="white"/>
+                <path fill="black" shape-rendering="crispEdges" d="{{examplePath}}"/>
+                <g transform="translate({{exampleCenter}} {{exampleCenter}})">
+                  <rect x="-3.5" y="-3.5" width="7" height="7" fill="white"/>
+                  <rect x="-2.75" y="-2.75" width="5.5" height="5.5" rx="1" fill="#191917"/>
+                  <circle cx="1" cy="-1.15" r=".65" fill="#ee431b"/>
+                  <path fill="white" d="M-2.1 1.4-.55-1.35.42.36 1-.38 2.15 1.4Z"/>
+                </g>
+              </svg>
+              <figcaption>Both examples encode https://example.com.</figcaption>
+            </figure>
+          </details>
+          <details>
+            <summary>Should I download SVG or PNG for printing?</summary>
+            <p>SVG stays sharp at any size, but fewer apps support it. PNG works almost everywhere, but it can blur when enlarged.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <a href="https://www.iso.org/standard/83389.html" target="_blank" rel="noopener noreferrer">ISO/IEC 18004:2024 <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+        <a href="https://www.qrcode.com/en/faq.html" target="_blank" rel="noopener noreferrer">Inventor’s free use policy <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+        {{fingerprint}}
+      </div>
+      <small>QR Code is a registered trademark of DENSO WAVE INCORPORATED.</small>
+    </footer>
+
+    <dialog id="large" aria-label="Enlarged QR code">
+      <button type="button" aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+      <svg role="img" aria-label="Generated QR code" shape-rendering="crispEdges"><path/></svg>
+    </dialog>
+
+    <div id="message" role="status"></div>
+  </body>
+</html>
